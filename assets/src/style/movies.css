@@ -1,0 +1,104 @@
+:root {
+    --primary-dark: #0f0f10;
+    --secondary-dark: #1a1a1d;
+    --accent-gold: #d4af37;
+    --light-text: #e6e6e6;
+    --dark-text: #333;
+    --border-color: rgba(212, 175, 55, 0.2);
+}
+
+body {
+    background: linear-gradient(120deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+    color: var(--light-text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.section-title {
+    color: var(--accent-gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(15,15,16,0.27);
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    position: relative;
+    display: inline-block;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 4px;
+    background-color: var(--accent-gold);
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.card.movie-card {
+    background: var(--secondary-dark);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    border: 1.5px solid var(--border-color);
+    color: var(--light-text);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    margin-bottom: 30px;
+}
+
+.card.movie-card:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 25px 40px rgba(212, 175, 55, 0.2), 0 2px 12px 0 rgba(255,193,7,0.13);
+    border-color: var(--accent-gold);
+}
+
+.card.movie-card .card-title {
+    color: var(--accent-gold);
+    font-weight: bold;
+    font-size: 1.6rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.card.movie-card .btn {
+    border-radius: 8px;
+    font-weight: bold;
+    background-color: var(--accent-gold);
+    color: var(--dark-text);
+    border: none;
+    transition: background 0.3s, color 0.3s;
+}
+.card.movie-card .btn:hover {
+    background-color: #fff3cd;
+    color: var(--accent-gold);
+}
+
+.movie-poster {
+    height: 400px;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+}
+.movie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease-in-out;
+}
+.card.movie-card:hover .movie-poster img {
+    transform: scale(1.15);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+@media (max-width: 768px) {
+    .movie-poster {
+        height: 250px;
+    }
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 30px;
+    }
+    .card-body {
+        padding: 15px;
+    }
+}

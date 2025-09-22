@@ -1,0 +1,593 @@
+:root {
+    --primary-dark: #0f0f10;
+    --secondary-dark: #1a1a1d;
+    --accent-gold: #d4af37;
+    --light-text: #e6e6e6;
+    --dark-text: #333;
+    --subtle-gray: #555;
+    --input-bg: #3b3b3b;
+    --border-color: rgba(212, 175, 55, 0.2);
+}
+
+body {
+    background-color: var(--primary-dark);
+    color: var(--light-text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Navbar Enhancements */
+.navbar {
+position: sticky;
+    top: 0;              /* titik nempelnya */
+    z-index: 1000;       /* biar ga ketiban konten lain */
+    background-color: rgba(15, 15, 16, 0.95) !important;
+    border-bottom: 2px solid var(--accent-gold);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-brand {
+    color: var(--accent-gold) !important;
+    font-weight: 700;
+    font-size: 2rem; /* Slightly larger font size */
+    letter-spacing: 1px; /* Add some letter spacing */
+}
+
+.nav-link {
+    color: var(--light-text) !important;
+    margin: 0 15px; /* Increased margin for better spacing */
+    position: relative;
+    font-weight: 500;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px; /* Moved slightly down for better visual flow */
+    left: 50%; /* Start from the center */
+    transform: translateX(-50%); /* Center the line */
+    background-color: var(--accent-gold);
+    transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother animation */
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Hero Section Refinements */
+.hero {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), var(--primary-dark)), 
+                url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ac8edc7b-3a20-4fcb-a71b-212754983449.png') center/cover no-repeat;
+    height: 90vh; /* Taller hero section */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.hero-content {
+    animation: fadeIn 1.5s ease-in-out; /* Added a fade-in animation */
+}
+
+.hero-content h1 {
+    font-size: 5rem; /* Larger and more impactful title */
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    font-size: 1.6rem;
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+/* Button & Card Styling */
+.btn-gold {
+    background-color: var(--accent-gold);
+    color: var(--dark-text);
+    font-weight: 700;
+    padding: 12px 35px;
+    border-radius: 5px; /* A bit more modern, less rounded */
+    transition: all 0.4s ease-in-out;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-gold:hover {
+    background-color: var(--secondary-dark); /* Dark background on hover */
+    color: var(--accent-gold);
+    border: 2px solid var(--accent-gold);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+}
+
+/* Section Title Refinements */
+.section-title {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 60px; /* More space below the title */
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 60%; /* Slightly longer line */
+    height: 4px; /* Thicker line */
+    background-color: var(--accent-gold);
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Movie Card Refinements */
+.movie-card {
+    background-color: var(--secondary-dark);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.4s ease-in-out;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.movie-card:hover {
+    transform: translateY(-15px) scale(1.05); /* Enhanced hover effect */
+    box-shadow: 0 25px 40px rgba(212, 175, 55, 0.2);
+    border-color: var(--accent-gold);
+}
+
+.movie-poster {
+    height: 400px; /* Taller posters */
+    overflow: hidden;
+}
+
+.movie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease-in-out;
+}
+
+.movie-card:hover .movie-poster img {
+    transform: scale(1.15); /* More pronounced zoom on hover */
+}
+
+.movie-info {
+    padding: 25px; /* Increased padding */
+}
+
+.movie-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.rating {
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.price {
+    font-weight: 800;
+    color: var(--accent-gold);
+    font-size: 1.2rem;
+}
+
+/* Booking Form Refinements */
+.booking-form {
+    background-color: var(--secondary-dark);
+    padding: 50px;
+    border-radius: 15px;
+    margin-top: 50px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.form-control, .form-select {
+    background-color: var(--input-bg);
+    border: 1px solid var(--subtle-gray);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Mengubah warna placeholder menjadi putih */
+.form-control::placeholder {
+    color: white;
+    opacity: 1; /* Beberapa browser mengurangi opacity secara default */
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #4b4b4b;
+    border-color: var(--accent-gold);
+    color: white;
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.4); /* Stronger focus shadow */
+}
+
+/* Seat Selection Styling */
+.seat-selection-container {
+    background-color: var(--input-bg);
+    border: 1px solid var(--subtle-gray);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.screen {
+    background-color: #444;
+    color: var(--light-text);
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.seating-grid {
+    background-color: var(--secondary-dark);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.seat-legend {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 0 15px 10px 0;
+}
+
+.seat-icon {
+    width: 20px; /* Lebar div */
+    height: 20px; /* Tinggi div */
+    border-radius: 4px;
+    margin-right: 8px;
+    /* Tambahkan background-color dasar jika diperlukan,
+       tapi lebih baik ditambahkan di kelas spesifik seperti di bawah */
+}
+
+/* Specific Seat States */
+.seat-icon.not-available {
+    background-color: #555;
+    border: 1px solid #333;
+}
+
+.seat-icon.available.regular {
+    background-color: #8f8f90; /* A soft gray for available seats */
+    border: 1px solid #777;
+}
+
+/* Sweetbox seat icon */
+.seat-icon.sweetbox {
+    background-color: #d4af37; /* Warna emas yang sesuai dengan tema */
+    border: 1px solid #b38b1f; /* Garis tepi untuk memperjelas */
+}
+
+/* Seat Buttons */
+.seat-btn {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #777;
+    border-radius: 5px;
+    background-color: #555;
+    color: var(--light-text);
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+}
+
+.seat-btn.available:hover {
+    transform: scale(1.1);
+    background-color: #888;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.seat-btn.selected {
+    background-color: #d4af37; /* The primary accent color */
+    color: var(--dark-text);
+    border-color: #b38b1f;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    transform: scale(1.15);
+}
+
+.seat-btn.not-available {
+    background-color: #333;
+    cursor: not-allowed;
+    border-color: #222;
+    color: #666;
+    opacity: 0.6;
+}
+
+.seat-btn.sweetbox.available {
+    background-color: #a76602;
+    border-color: #d4af37;
+}
+
+.seat-btn.sweetbox.available:hover {
+    background-color: #d4af37;
+    border-color: #d4af37;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.seat-btn.sweetbox.selected {
+    background-color: #ffc107;
+    border-color: #d4af37;
+    color: var(--dark-text);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.row-label {
+    width: 25px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--accent-gold);
+    align-self: center;
+}
+
+.spacer {
+    width: 20px;
+    height: 100%;
+}
+
+/* Container for the custom select */
+.custom-select-container {
+    position: relative;
+    width: 100%;
+}
+
+/* The visible dropdown box */
+.custom-select {
+    position: relative;
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--subtle-gray);
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+}
+
+/* The selected option text/icon */
+.selected-option {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+}
+
+/* Dropdown arrow icon */
+.selected-option::after {
+    content: '▼';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8em;
+    color: var(--light-text);
+}
+
+/* List of options */
+.options-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--secondary-dark);
+    border: 1px solid var(--accent-gold);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    z-index: 10;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+/* Show the options list when active */
+.custom-select.active .options-list {
+    max-height: 200px; /* Sesuaikan dengan jumlah opsi */
+    border-top: 1px solid var(--accent-gold);
+}
+
+/* Individual option styling */
+.option {
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s ease;
+}
+
+/* Hover effect on options */
+.option:hover {
+    background-color: #3b3b3b;
+}
+
+/* Icon styling inside the option */
+.option img {
+    width: 30px;
+    height: auto;
+}
+
+/* Time */
+/* Container for the time buttons */
+.time-selection-container {
+    background-color: var(--secondary-dark);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--subtle-gray);
+}
+
+/* Styling for each time button */
+.time-btn {
+    background-color: var(--input-bg);
+    color: var(--light-text);
+    border: 1px solid var(--subtle-gray);
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hover effect for buttons */
+.time-btn:hover {
+    background-color: #555;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Active/selected state for the button */
+.time-btn.selected {
+    background-color: var(--accent-gold);
+    color: var(--dark-text);
+    border-color: var(--accent-gold);
+    font-weight: bold;
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Date */
+
+/* Facility Card Refinements */
+.facility-card {
+    background-color: var(--secondary-dark);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.4s ease-in-out;
+    height: 100%;
+    border: 1px solid var(--border-color);
+}
+
+.facility-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 40px rgba(212, 175, 55, 0.2);
+    border-color: var(--accent-gold);
+}
+
+.facility-icon {
+    font-size: 4rem; /* Larger icons */
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+}
+
+/* Footer Refinements */
+footer {
+    background-color: var(--primary-dark);
+    padding: 60px 0 30px;
+    border-top: 2px solid var(--accent-gold);
+}
+
+.social-icons a {
+    color: var(--light-text);
+    font-size: 2rem; /* Larger social icons */
+    margin-right: 20px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--accent-gold);
+    transform: scale(1.2); /* Hover effect on icons */
+}
+
+/* Scroll Top Refinements */
+.scroll-top {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--accent-gold);
+    color: var(--dark-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+    z-index: 100; /* Higher z-index */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.scroll-top.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.scroll-top:hover {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    .hero-content p {
+        font-size: 1.4rem;
+    }
+    .booking-form {
+        padding: 30px;
+    }
+    .movie-poster {
+        height: 300px;
+    }
+}
+
+/* Keyframes for Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

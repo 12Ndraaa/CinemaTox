@@ -1,0 +1,165 @@
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #232526 0%, #414345 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+}
+
+.forgot-card {
+    background: rgba(34, 34, 34, 0.98);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25), 0 1.5px 8px 0 rgba(255,193,7,0.08);
+    padding: 2.7rem 2.2rem 2.2rem 2.2rem;
+    max-width: 420px;
+    width: 100%;
+    margin: 2rem 1rem;
+    transition: box-shadow 0.3s;
+    border: 1.5px solid #ffc10733;
+}
+
+.forgot-card h2 {
+    color: #f1b500; /* gold */
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+
+.form-control {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    color: #fff;
+}
+
+.form-control:focus {
+    background: #1f1f1f;
+    color: #fff;
+    border-color: #f1b500;
+    box-shadow: 0 0 5px #f1b500;
+}
+
+.btn-gold {
+    background: linear-gradient(90deg, #f1b500, #ffcc33);
+    border: none;
+    color: #ffffff;
+    font-weight: bold;
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-gold:hover {
+    background: linear-gradient(90deg, #dba700, #ffdd55);
+    transform: translateY(-2px);
+}
+
+.link {
+    margin-top: 1rem;
+    display: block;
+    color: #f1b500;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* Message Area Styles */
+#message-area .alert {
+    background: rgba(34, 34, 34, 0.95) !important;
+    border: 1px solid #28a745 !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    margin-bottom: 20px !important;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2) !important;
+}
+
+#message-area .alert-success {
+    background: rgba(34, 34, 34, 0.95) !important;
+    border: 1px solid #28a745 !important;
+}
+
+#message-area .alert-danger {
+    background: rgba(34, 34, 34, 0.95) !important;
+    border: 1px solid #dc3545 !important;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2) !important;
+}
+
+#message-area .alert strong {
+    color: #f1b500 !important;
+    font-weight: bold !important;
+}
+
+/* Reset Link Container */
+.reset-link-container {
+    background: rgba(31, 31, 31, 0.9) !important;
+    border: 1px solid #444 !important;
+    padding: 15px !important;
+    border-radius: 8px !important;
+    margin-top: 15px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+.reset-link-container a {
+    color: #f1b500 !important;
+    text-decoration: none !important;
+    transition: color 0.3s ease !important;
+    display: block !important;
+    width: 100% !important;
+    padding: 8px 0 !important;
+    word-break: break-all !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.4 !important;
+    font-size: 12px !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+}
+
+.reset-link-container a:hover {
+    color: #ffcc33 !important;
+    text-decoration: underline !important;
+}
+
+.reset-link-container + small {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 12px !important;
+    margin-top: 10px !important;
+    display: block !important;
+    text-align: center !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .forgot-card {
+        min-width: 350px;
+        max-width: 95vw;
+        padding: 2rem 1.5rem;
+        margin: 1rem 0.5rem;
+    }
+    
+    .reset-link-container a {
+        font-size: 11px !important;
+        word-break: break-all !important;
+        white-space: normal !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .forgot-card {
+        min-width: 300px;
+        max-width: 98vw;
+        padding: 1.5rem 1rem;
+        margin: 0.5rem 0.2rem;
+    }
+    
+    .reset-link-container a {
+        font-size: 10px !important;
+        word-break: break-all !important;
+        white-space: normal !important;
+    }
+}
